@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Reader from '../components/Reader';
+
+// On static build, we'll handle the ID on the client side via URL params
+---
+
+<Layout>
+	<div id="reader-container">
+		<Reader client:only="react" bookId="" />
+	</div>
+</Layout>
+
+<script>
+	// Get ID from URL query param: /reader?id=1
+	const urlParams = new URLSearchParams(window.location.search);
+	const id = urlParams.get('id');
+	
+	if (!id) {
+		window.location.href = '/';
+	} else {
+		// We can't easily pass the ID to the React component from here 
+		// if it's already mounted, but we can update the component or 
+		// just let the component handle the URL param itself.
+	}
+</script>

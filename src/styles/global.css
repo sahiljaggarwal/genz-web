@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Ubuntu+Condensed&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Ubuntu Condensed', ui-serif, Georgia, serif;
+
+  --color-accent: #8B5CF6;
+  --color-accent-hover: #7C3AED;
+  --color-bg-dark: #000000;
+  --color-bg-light: #ffffff;
+}
+
+:root {
+  --primary: #000000;
+  --secondary: #666666;
+  --accent: #8B5CF6;
+  --bg: #ffffff;
+  --text: #000000;
+  --card-bg: #f8f8f8;
+  --glass: rgba(255, 255, 255, 0.7);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #ffffff;
+    --secondary: #888888;
+    --accent: #A78BFA;
+    --bg: #000000;
+    --text: #ffffff;
+    --card-bg: #111111;
+    --glass: rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* Theme Overrides */
+[data-theme='light'] {
+  --bg: #ffffff;
+  --text: #000000;
+  --card-bg: #f8f8f8;
+}
+
+[data-theme='dark'] {
+  --bg: #0a0a0a;
+  --text: #d1d1d1;
+  --card-bg: #111111;
+}
+
+[data-theme='sepia'] {
+  --bg: #f4ecd8;
+  --text: #5b4636;
+  --card-bg: #e1d3b0;
+  --accent: #8b5a2b;
+}
+
+[data-theme='oled'] {
+  --bg: #000000;
+  --text: #ffffff;
+  --card-bg: #050505;
+  --accent: #8B5CF6;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: white;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.1);
+}
+
+.genz-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(139, 92, 246, 0.1);
+  border-radius: 24px;
+  padding: 24px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.genz-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.1);
+  border-color: var(--accent);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border-radius: 10px;
+}
+
+/* Explicit width for book covers to prevent blowout */
+.book-cover-container {
+  aspect-ratio: 3/4.5;
+  width: 100%;
+  max-width: 240px;
+  margin: 0 auto;
+}

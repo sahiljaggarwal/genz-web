@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import { pwaInfo } from 'virtual:pwa-info';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Genz Reader - Next Gen Reading</title>
+		<meta name="description" content="The ultimate local-first reading experience with Bionic Reading and AI Translation." />
+		{ pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} /> }
+		<script src="/src/pwa.ts"></script>
+	</head>
+	<body>
+		<slot />
+		<script>
+			import { $settings } from '../stores/settings';
+			
+			// Update theme on html element
+			$settings.subscribe(s => {
+				document.documentElement.setAttribute('data-theme', s.theme);
+			});
+		</script>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--accent: 136, 58, 234;
+		--accent-light: 224, 204, 250;
+		--accent-dark: 49, 10, 101;
+		--accent-gradient: linear-gradient(
+			45deg,
+			rgb(var(--accent)),
+			rgb(var(--accent-light)) 30%,
+			white 60%
+		);
+	}
+	html {
+		font-family: 'Outfit', system-ui, sans-serif;
+		background: #13151a;
+	}
+	body {
+		margin: 0;
+	}
+</style>
